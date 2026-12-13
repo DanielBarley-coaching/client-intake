@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Barley Coaching — Client Intake Questionnaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:hover {
+      border-color: #fdba74;
+      background-color: #fffaf5;
+    }
+    .option-card.selected {
+      border-color: #ea580c;
+      background-color: #fff7ed;
+      box-shadow: 0 0 0 1px #ea580c;
+    }
+    input[type="range"] {
+      accent-color: #ea580c;
+    }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="dumbbell" class="w-5 h-5 text-brand-500"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 id="headerBrandName" class="text-sm sm:text-base font-bold text-slate-900 truncate">Daniel Barley Coaching</h1>
+          <p class="text-xs text-slate-500 truncate">Full Plan Intake: Training, Nutrition &amp; Check-Ins</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btnSampleFill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Demo Fill</span>
+        </button>
+        <button type="button" id="btnOpenSettings" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition shadow-xs" title="Coach Email &amp; Delivery Settings">
+          <i data-lucide="settings" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span class="hidden sm:inline">Coach Settings</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Progress Stepper -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-xs no-print">
+      <div class="flex items-center justify-between mb-3">
+        <span id="stepCounterLabel" class="text-xs font-semibold uppercase tracking-wider text-brand-600">Step 1 of 5</span>
+        <span id="completionLabel" class="text-xs font-medium text-slate-500">0% completed</span>
+      </div>
+      <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+        <div id="progressBar" class="h-full bg-brand-600 transition-all duration-300 rounded-full" style="width: 20%"></div>
+      </div>
+      <nav id="stepTabs" class="grid grid-cols-5 gap-1.5 sm:gap-2" aria-label="Questionnaire Steps">
+        <!-- Populated by JS -->
+      </nav>
+    </div>
+
+    <!-- Step Container -->
+    <form id="intakeForm" novalidate class="space-y-6">
+      <div id="stepContent" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div id="formNavBar" class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 no-print">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnPrev" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </button>
+          <button type="button" id="btnResetPrompt" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Clear</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnNext" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition shadow-sm">
+            <span>Continue</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button type="submit" id="btnSubmit" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition shadow-sm">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Submit &amp; Email Coach</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Submission Confirmation Screen (Hidden until submitted) -->
+    <section id="submissionSuccess" class="hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+      <div class="flex flex-col items-center text-center max-w-lg mx-auto">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Intake Questionnaire Ready!</h2>
+        <p id="submissionStatusMsg" class="text-sm text-slate-600 mt-2">
+          Your responses have been compiled for <strong id="confirmCoachEmail" class="text-slate-900">danielbarley18@gmail.com</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+        <a id="btnMailtoFallback" href="#" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition shadow-sm">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span>Open Email App</span>
+        </a>
+        <button type="button" id="btnCopySummary" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copy Summary</span>
+        </button>
+        <button type="button" id="btnDownloadTxt" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download .TXT</span>
+        </button>
+      </div>
+
+      <div class="border-t border-slate-200 pt-5 flex items-center justify-between">
+        <button type="button" id="btnEditAnswers" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900">
+          <i data-lucide="pencil" class="w-4 h-4"></i>
+          <span>Back to Edit Answers</span>
+        </button>
+        <button type="button" id="btnStartNew" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>New Client Intake</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Coach Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Coach Delivery Settings</h3>
+        <button type="button" id="btnCloseSettings" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">
+        Configure where completed questionnaires are sent. By default, submitting opens an email pre-addressed to your email with all answers formatted.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label for="settingBrandName" class="block text-xs font-semibold text-slate-700 mb-1">Coaching Brand Name</label>
+          <input type="text" id="settingBrandName" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div>
+          <label for="settingCoachEmail" class="block text-xs font-semibold text-slate-700 mb-1">Your Email Address (Recipient)</label>
+          <input type="email" id="settingCoachEmail" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div>
+          <label for="settingEndpoint" class="block text-xs font-semibold text-slate-700 mb-1">
+            Optional Direct Form Endpoint <span class="font-normal text-slate-400">(Formspree / Web3Forms URL)</span>
+          </label>
+          <input type="url" id="settingEndpoint" placeholder="https://formspree.io/f/your-id" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <p class="text-[11px] text-slate-400 mt-1">
+            Leave blank to use the client's email app (mailto) + one-click copy/download. Add a free Formspree or Web3Forms URL for silent 1-click email delivery.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="btnSaveSettings" class="px-4 py-2 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="clearModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-bold text-slate-900">Clear all answers?</h3>
+      <p class="text-sm text-slate-600">This will reset every section of the questionnaire. Your coach email settings will stay saved.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="btnCancelClear" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Cancel</button>
+        <button type="button" id="btnConfirmClear" class="px-4 py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition">Clear Form</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="info" class="w-4 h-4 text-brand-500"></i>
+    <span id="toastMsg">Saved</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY_DATA = 'db_coaching_intake_v1';
+    const STORAGE_KEY_SETTINGS = 'db_coaching_settings_v1';
+
+    const STEPS = [
+      { id: 0, short: 'Profile', title: 'Client Profile & Goals', icon: 'user' },
+      { id: 1, short: 'Training', title: 'Workouts & History', icon: 'dumbbell' },
+      { id: 2, short: 'Nutrition', title: 'Dieting & Habits', icon: 'utensils' },
+      { id: 3, short: 'Check-In', title: 'Recovery & Check-Ins', icon: 'calendar-check' },
+      { id: 4, short: 'Review', title: 'Review & Submit', icon: 'send' }
+    ];
+
+    const defaultSettings = {
+      brandName: 'Daniel Barley Coaching',
+      coachEmail: 'danielbarley18@gmail.com',
+      formEndpoint: 'https://formspree.io/f/mbgyoklw'
+    };
+
+    const defaultFormData = {
+      fullName: '',
+      email: '',
+      phone: '',
+      age: '',
+      sex: 'male',
+      unitSystem: 'imperial',
+      heightFeet: '',
+      heightInches: '',
+      heightCm: '',
+      currentWeight: '',
+      targetWeight: '',
+      primaryGoal: 'Fat Loss & Body Recomposition',
+      timeline: '12 Weeks',
+      motivationWhy: '',
+
+      experienceLevel: 'Intermediate (1–3 years)',
+      equipmentAccess: 'Full Commercial Gym',
+      daysPerWeek: 4,
+      sessionDuration: '60 minutes',
+      preferredTrainingTime: 'Morning',
+      dailySteps: '6,000–8,000 steps',
+      injuries: [],
+      injuryNotes: '',
+      priorityMuscles: '',
+      favoriteExercises: '',
+
+      dietPreference: 'No Restrictions / Flexible',
+      allergies: [],
+      allergyNotes: '',
+      mealsPerDay: '3 meals + 1 snack',
+      eatingOutFreq: '1–2 times/week',
+      alcoholIntake: '0–1 drinks/week',
+      waterIntake: '64–96 oz (2–3 L)',
+      trackingExperience: 'Used MyFitnessPal / MacroFactor before',
+      nutritionChallenges: [],
+      stapleFoods: '',
+      dislikedFoods: '',
+      supplements: '',
+
+      sleepHours: '7–8 hours',
+      sleepQuality: 7,
+      stressLevel: 5,
+      jobActivity: 'Desk / Sedentary',
+      checkInDay: 'Sunday',
+      checkInFormat: 'Weekly Form + Video/Loom Feedback',
+      coachingStyle: 'Balanced (Supportive + Direct)',
+      trackingComfort: ['Scale Weight', 'Strength PRs', 'Progress Photos'],
+      upcomingEvents: '',
+      extraNotes: ''
+    };
+
+    let settings = { ...defaultSettings };
+    let formData = { ...defaultFormData };
+    let currentStep = 0;
+
+    try {
+      const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+      if (savedSettings) settings = { ...defaultSettings, ...JSON.parse(savedSettings) };
+      const savedData = localStorage.getItem(STORAGE_KEY_DATA);
+      if (savedData) formData = { ...defaultFormData, ...JSON.parse(savedData) };
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(formData));
+      } catch (e) {}
+    }
+
+    function saveSettingsState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function computeCompletion() {
+      const checks = [
+        !!formData.fullName.trim(),
+        !!formData.email.trim(),
+        !!formData.age,
+        !!formData.currentWeight,
+        !!formData.targetWeight,
+        !!formData.motivationWhy.trim(),
+        !!formData.primaryGoal,
+        !!formData.equipmentAccess,
+        !!formData.dietPreference,
+        !!formData.stapleFoods.trim(),
+        !!formData.checkInDay
+      ];
+      const done = checks.filter(Boolean).length;
+      return Math.round((done / checks.length) * 100);
+    }
+
+    function computeNutritionSnapshot() {
+      const age = parseFloat(formData.age);
+      const weightVal = parseFloat(formData.currentWeight);
+      if (!age || !weightVal) return null;
+
+      let weightKg = formData.unitSystem === 'imperial' ? weightVal * 0.453592 : weightVal;
+      let heightCm = 0;
+      if (formData.unitSystem === 'imperial') {
+        const ft = parseFloat(formData.heightFeet) || 0;
+        const inc = parseFloat(formData.heightInches) || 0;
+        if (ft > 0) heightCm = (ft * 12 + inc) * 2.54;
+      } else {
+        heightCm = parseFloat(formData.heightCm) || 0;
+      }
+      if (!heightCm) return null;
+
+      const s = formData.sex === 'female' ? -161 : 5;
+      const bmr = Math.round(10 * weightKg + 6.25 * heightCm - 5 * age + s);
+
+      let mult = 1.35;
+      if (formData.daysPerWeek >= 5) mult += 0.2;
+      else if (formData.daysPerWeek >= 3) mult += 0.12;
+      if (formData.jobActivity === 'On Feet / Active') mult += 0.1;
+      if (formData.jobActivity === 'Physical Labor') mult += 0.2;
+
+      const tdee = Math.round(bmr * mult);
+      let targetCals = tdee;
+      if (formData.primaryGoal.includes('Fat Loss')) targetCals = Math.round(tdee - 400);
+      else if (formData.primaryGoal.includes('Muscle Gain')) targetCals = Math.round(tdee + 250);
+
+      const weightLbs = formData.unitSystem === 'imperial' ? weightVal : Math.round(weightVal * 2.20462);
+      const proteinG = Math.round(weightLbs * 0.9);
+
+      return { bmr, tdee, targetCals, proteinG };
+    }
+
+    function getSuggestedSplit() {
+      const d = Number(formData.daysPerWeek);
+      if (d <= 2) return '2-Day Full Body';
+      if (d === 3) return '3-Day Full Body or Push/Pull/Legs';
+      if (d === 4) return '4-Day Upper / Lower';
+      if (d === 5) return '5-Day Upper / Lower + Push/Pull/Legs';
+      return '6-Day Push / Pull / Legs (2x)';
+    }
+
+    function renderStepper() {
+      const tabsEl = document.getElementById('stepTabs');
+      const pct = computeCompletion();
+      document.getElementById('stepCounterLabel').textContent = `Step ${currentStep + 1} of ${STEPS.length}`;
+      document.getElementById('completionLabel').textContent = `${pct}% completed`;
+      document.getElementById('progressBar').style.width = `${((currentStep + 1) / STEPS.length) * 100}%`;
+
+      tabsEl.innerHTML = STEPS.map((step, idx) => {
+        const active = idx === currentStep;
+        const passed = idx < currentStep;
+        const baseCls = active
+          ? 'bg-brand-50 border-brand-500 text-brand-700 font-semibold'
+          : passed
+          ? 'bg-emerald-50/70 border-emerald-200 text-emerald-700 font-medium hover:bg-emerald-50'
+          : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100';
+        return `
+          <button type="button" data-step="${idx}" class="step-tab flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 px-1.5 rounded-xl border text-xs transition ${baseCls}">
+            <i data-lucide="${passed ? 'check' : step.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate hidden xs:inline sm:inline">${step.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('.step-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentStep = Number(btn.dataset.step);
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderRadioCards(field, options, cols = 'sm:grid-cols-2') {
+      return `
+        <div class="grid grid-cols-1 ${cols} gap-2.5">
+          ${options.map(opt => {
+            const val = typeof opt === 'string' ? opt : opt.value;
+            const label = typeof opt === 'string' ? opt : opt.label;
+            const sub = typeof opt === 'string' ? '' : opt.sub;
+            const selected = formData[field] === val;
+            return `
+              <button type="button" data-radio-field="${field}" data-value="${escapeHtml(val)}"
+                class="option-card text-left p-3.5 rounded-xl border border-slate-200 ${selected ? 'selected' : ''}">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">${escapeHtml(label)}</div>
+                    ${sub ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHtml(sub)}</div>` : ''}
+                  </div>
+                  <div class="w-4 h-4 mt-0.5 rounded-full border flex items-center justify-center shrink-0 ${selected ? 'border-brand-600 bg-brand-600' : 'border-slate-300'}">
+                    ${selected ? '<div class="w-1.5 h-1.5 rounded-full bg-white"></div>' : ''}
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderCheckboxPills(field, options) {
+      const current = Array.isArray(formData[field]) ? formData[field] : [];
+      return `
+        <div class="flex flex-wrap gap-2">
+          ${options.map(opt => {
+            const checked = current.includes(opt);
+            return `
+              <button type="button" data-check-field="${field}" data-value="${escapeHtml(opt)}"
+                class="px-3 py-1.5 rounded-full text-xs font-medium border transition ${checked ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-400'}">
+                ${checked ? '✓ ' : ''}${escapeHtml(opt)}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderStepContent() {
+      const el = document.getElementById('stepContent');
+
+      if (currentStep === 0) {
+        const isImp = formData.unitSystem === 'imperial';
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">1. Client Profile &amp; Primary Goals</h2>
+              <p class="text-sm text-slate-500 mt-1">Tell your coach about yourself and what you want to achieve.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name <span class="text-red-500">*</span></label>
+                <input type="text" data-field="fullName" value="${escapeHtml(formData.fullName)}" placeholder="e.g. Jordan Taylor" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Your Email <span class="text-red-500">*</span></label>
+                <input type="email" data-field="email" value="${escapeHtml(formData.email)}" placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number <span class="text-slate-400 font-normal">(Optional)</span></label>
+                <input type="tel" data-field="phone" value="${escapeHtml(formData.phone)}" placeholder="(555) 123-4567" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Age</label>
+                  <input type="number" min="14" max="100" data-field="age" value="${escapeHtml(formData.age)}" placeholder="28" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Sex (for BMR)</label>
+                  <select data-field="sex" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <option value="male" ${formData.sex === 'male' ? 'selected' : ''}>Male</option>
+                    <option value="female" ${formData.sex === 'female' ? 'selected' : ''}>Female</option>
+                    <option value="prefer_not" ${formData.sex === 'prefer_not' ? 'selected' : ''}>Prefer not to say</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Body Measurements</span>
+                <div class="inline-flex rounded-lg bg-white border border-slate-200 p-0.5">
+                  <button type="button" data-unit="imperial" class="unit-btn px-2.5 py-1 text-xs font-medium rounded-md ${isImp ? 'bg-slate-900 text-white' : 'text-slate-600'}">lbs / ft-in</button>
+                  <button type="button" data-unit="metric" class="unit-btn px-2.5 py-1 text-xs font-medium rounded-md ${!isImp ? 'bg-slate-900 text-white' : 'text-slate-600'}">kg / cm</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${isImp ? `
+                  <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Height (ft / in)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                      <input type="number" min="3" max="8" data-field="heightFeet" value="${escapeHtml(formData.heightFeet)}" placeholder="5 ft" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white" />
+                      <input type="number" min="0" max="11" data-field="heightInches" value="${escapeHtml(formData.heightInches)}" placeholder="10 in" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white" />
+                    </div>
+                  </div>
+                ` : `
+                  <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Height (cm)</label>
+                    <input type="number" min="100" max="240" data-field="heightCm" value="${escapeHtml(formData.heightCm)}" placeholder="178 cm" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white" />
+                  </div>
+                `}
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Current Weight (${isImp ? 'lbs' : 'kg'})</label>
+                  <input type="number" step="0.5" data-field="currentWeight" value="${escapeHtml(formData.currentWeight)}" placeholder="${isImp ? '185' : '84'}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Target Weight (${isImp ? 'lbs' : 'kg'})</label>
+                  <input type="number" step="0.5" data-field="targetWeight" value="${escapeHtml(formData.targetWeight)}" placeholder="${isImp ? '170' : '77'}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white" />
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Primary Goal <span class="text-red-500">*</span></label>
+              ${renderRadioCards('primaryGoal', [
+                { value: 'Fat Loss & Body Recomposition', label: 'Fat Loss & Body Recomposition', sub: 'Drop body fat while preserving lean muscle' },
+                { value: 'Muscle Gain & Hypertrophy', label: 'Muscle Gain & Hypertrophy', sub: 'Build size, shape, and lean mass' },
+                { value: 'Strength & Performance', label: 'Strength & Performance', sub: 'Increase compound lifts & athletic output' },
+                { value: 'General Health & Longevity', label: 'General Health & Longevity', sub: 'Energy, mobility, and sustainable habits' }
+              ])}
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Target Timeline</label>
+              ${renderRadioCards('timeline', ['8 Weeks', '12 Weeks', '16 Weeks', '6+ Months / Lifestyle'], 'sm:grid-cols-4')}
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">What is your "Why"? &amp; What has held you back in the past?</label>
+              <textarea rows="3" data-field="motivationWhy" placeholder="e.g. Want more energy for my kids, struggled with staying consistent on weekends..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">${escapeHtml(formData.motivationWhy)}</textarea>
+            </div>
+          </div>
+        `;
+      } else if (currentStep === 1) {
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">2. Training &amp; Workout History</h2>
+              <p class="text-sm text-slate-500 mt-1">Used to build your weekly split, exercise selection, and volume.</p>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Training Experience Level</label>
+              ${renderRadioCards('experienceLevel', [
+                { value: 'Beginner (0–1 year)', label: 'Beginner (0–1 year)', sub: 'New to structured lifting or returning after a long break' },
+                { value: 'Intermediate (1–3 years)', label: 'Intermediate (1–3 years)', sub: 'Consistent lifting, familiar with compound movements' },
+                { value: 'Advanced (3+ years)', label: 'Advanced (3+ years)', sub: 'Experienced with progressive overload & periodization' },
+                { value: 'Athlete / Sport-Specific', label: 'Athlete / Sport-Specific', sub: 'Training alongside competitive or recreational sports' }
+              ])}
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Equipment &amp; Gym Access</label>
+              ${renderRadioCards('equipmentAccess', [
+                { value: 'Full Commercial Gym', label: 'Full Commercial Gym', sub: 'Machines, cables, barbells, dumbbells' },
+                { value: 'Home Gym (Barbell + Rack)', label: 'Home Gym (Barbell + Rack)', sub: 'Squat rack, barbell, bench, dumbbells' },
+                { value: 'Dumbbells & Resistance Bands', label: 'Dumbbells & Resistance Bands', sub: 'Adjustable/fixed DBs, bench, bands' },
+                { value: 'Bodyweight / Minimal', label: 'Bodyweight / Minimal', sub: 'At-home or travel workouts, no gym' }
+              ])}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700">Days Per Week You Can Commit</label>
+                  <span id="daysReadout" class="text-sm font-bold text-brand-600">${formData.daysPerWeek} days/wk</span>
+                </div>
+                <input type="range" min="2" max="6" step="1" data-field="daysPerWeek" value="${formData.daysPerWeek}" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>2d</span><span>3d</span><span>4d</span><span>5d</span><span>6d</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Session Length</label>
+                  <select data-field="sessionDuration" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                    ${['30 minutes', '45 minutes', '60 minutes', '75 minutes', '90+ minutes'].map(v => `<option ${formData.sessionDuration === v ? 'selected' : ''}>${v}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Time</label>
+                  <select data-field="preferredTrainingTime" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                    ${['Morning', 'Midday / Lunch', 'Afternoon', 'Evening', 'Flexible'].map(v => `<option ${formData.preferredTrainingTime === v ? 'selected' : ''}>${v}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Average Daily Steps</label>
+                <select data-field="dailySteps" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['Under 4,000 steps', '4,000–6,000 steps', '6,000–8,000 steps', '8,000–10,000 steps', '10,000+ steps'].map(v => `<option ${formData.dailySteps === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Priority Muscle Groups / Focus Areas</label>
+                <input type="text" data-field="priorityMuscles" value="${escapeHtml(formData.priorityMuscles)}" placeholder="e.g. Glutes, upper back, shoulders, core" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl" />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Current or Past Injuries / Joint Pain</label>
+              ${renderCheckboxPills('injuries', ['None', 'Lower Back', 'Knees', 'Shoulders', 'Hips', 'Wrists / Elbows', 'Neck'])}
+              <input type="text" data-field="injuryNotes" value="${escapeHtml(formData.injuryNotes)}" placeholder="Any details on movements that hurt or surgeries?" class="w-full mt-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Favorite &amp; Least Favorite Exercises</label>
+              <input type="text" data-field="favoriteExercises" value="${escapeHtml(formData.favoriteExercises)}" placeholder="e.g. Love RDLs and cable rows; hate burpees and barbell back squats" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+        `;
+      } else if (currentStep === 2) {
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">3. Nutrition &amp; Dieting Habits</h2>
+              <p class="text-sm text-slate-500 mt-1">Helps tailor calories, macros, meal structure, and food choices you actually enjoy.</p>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Dietary Preference / Framework</label>
+              ${renderRadioCards('dietPreference', [
+                'No Restrictions / Flexible',
+                'High-Protein Balanced',
+                'Vegetarian',
+                'Vegan / Plant-Based',
+                'Pescatarian',
+                'Low-Carb / Keto'
+              ], 'sm:grid-cols-3')}
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Allergies or Food Intolerances</label>
+              ${renderCheckboxPills('allergies', ['None', 'Dairy / Lactose', 'Gluten', 'Tree Nuts / Peanuts', 'Shellfish', 'Soy', 'Eggs'])}
+              <input type="text" data-field="allergyNotes" value="${escapeHtml(formData.allergyNotes)}" placeholder="Other allergies or sensitivities?" class="w-full mt-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Meals Per Day</label>
+                <select data-field="mealsPerDay" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['2 meals (Intermittent Fasting)', '3 meals', '3 meals + 1 snack', '4–5 smaller meals'].map(v => `<option ${formData.mealsPerDay === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Macro / Calorie Tracking Experience</label>
+                <select data-field="trackingExperience" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['Never tracked before', 'Used MyFitnessPal / MacroFactor before', 'Comfortable tracking daily', 'Prefer a simple meal/portion guide'].map(v => `<option ${formData.trackingExperience === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Dining Out / Takeout Frequency</label>
+                <select data-field="eatingOutFreq" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['Rarely (0–1x/week)', '1–2 times/week', '3–4 times/week', '5+ times/week'].map(v => `<option ${formData.eatingOutFreq === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Alcohol Intake</label>
+                <select data-field="alcoholIntake" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['None', '0–1 drinks/week', '2–4 drinks/week', '5+ drinks/week'].map(v => `<option ${formData.alcoholIntake === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Biggest Nutrition Challenges (Select all that apply)</label>
+              ${renderCheckboxPills('nutritionChallenges', ['Late-night snacking', 'Weekend consistency', 'Hitting protein target', 'No time to cook/prep', 'Sugar cravings', 'Portion control', 'Travel / work lunches'])}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Go-To Staple Foods You Love</label>
+                <textarea rows="2" data-field="stapleFoods" placeholder="e.g. Chicken breast, salmon, Greek yogurt, oats, rice, berries" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">${escapeHtml(formData.stapleFoods)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Foods You Refuse to Eat</label>
+                <textarea rows="2" data-field="dislikedFoods" placeholder="e.g. Cottage cheese, mushrooms, tuna" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">${escapeHtml(formData.dislikedFoods)}</textarea>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Daily Water Intake</label>
+                <select data-field="waterIntake" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['Under 48 oz (<1.5 L)', '48–64 oz (1.5–2 L)', '64–96 oz (2–3 L)', '100+ oz (3+ L)'].map(v => `<option ${formData.waterIntake === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Current Supplements</label>
+                <input type="text" data-field="supplements" value="${escapeHtml(formData.supplements)}" placeholder="e.g. Whey protein, creatine, vitamin D, none" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl" />
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentStep === 3) {
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">4. Lifestyle, Recovery &amp; Check-In Protocol</h2>
+              <p class="text-sm text-slate-500 mt-1">Aligns your plan with your real-world schedule and how we communicate weekly.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Average Sleep Per Night</label>
+                <select data-field="sleepHours" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['Under 5 hours', '5–6 hours', '6–7 hours', '7–8 hours', '8+ hours'].map(v => `<option ${formData.sleepHours === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Occupation / Daily Activity</label>
+                <select data-field="jobActivity" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['Desk / Sedentary', 'Mixed (Desk + Walking)', 'On Feet / Active', 'Physical Labor', 'Shift / Irregular Hours'].map(v => `<option ${formData.jobActivity === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700">Sleep Quality (1–10)</label>
+                  <span id="sleepQualReadout" class="text-sm font-bold text-brand-600">${formData.sleepQuality}/10</span>
+                </div>
+                <input type="range" min="1" max="10" data-field="sleepQuality" value="${formData.sleepQuality}" class="w-full cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700">Daily Stress Level (1–10)</label>
+                  <span id="stressReadout" class="text-sm font-bold text-brand-600">${formData.stressLevel}/10</span>
+                </div>
+                <input type="range" min="1" max="10" data-field="stressLevel" value="${formData.stressLevel}" class="w-full cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Weekly Check-In Day</label>
+                <select data-field="checkInDay" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['Sunday', 'Monday', 'Wednesday', 'Friday', 'Saturday'].map(v => `<option ${formData.checkInDay === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Check-In Format</label>
+                <select data-field="checkInFormat" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+                  ${['Weekly Form + Video/Loom Feedback', 'Written Email Recap', 'Quick Text / Voice Note', 'Bi-Weekly 15-min Call'].map(v => `<option ${formData.checkInFormat === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Preferred Coaching &amp; Accountability Style</label>
+              ${renderRadioCards('coachingStyle', [
+                { value: 'Balanced (Supportive + Direct)', label: 'Balanced (Supportive + Direct)', sub: 'Encouraging with honest course-corrections' },
+                { value: 'Direct & No-Excuses', label: 'Direct & No-Excuses', sub: 'High accountability, blunt feedback' },
+                { value: 'Data-Driven & Analytical', label: 'Data-Driven & Analytical', sub: 'Focus on numbers, trends, and biomechanics' },
+                { value: 'Gentle & Habit-Focused', label: 'Gentle & Habit-Focused', sub: 'Small sustainable wins, low pressure' }
+              ])}
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Progress Metrics You're Comfortable Tracking</label>
+              ${renderCheckboxPills('trackingComfort', ['Scale Weight', 'Progress Photos', 'Tape Measurements', 'Strength PRs', 'Biofeedback / Energy'])}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Upcoming Travel or Events (Next 8–12 wks)</label>
+                <input type="text" data-field="upcomingEvents" value="${escapeHtml(formData.upcomingEvents)}" placeholder="e.g. Work trip in 3 weeks, wedding next month" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Anything Else Coach Should Know?</label>
+                <input type="text" data-field="extraNotes" value="${escapeHtml(formData.extraNotes)}" placeholder="Questions, past injuries, schedule quirks..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl" />
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const snap = computeNutritionSnapshot();
+        const unitWeight = formData.unitSystem === 'imperial' ? 'lbs' : 'kg';
+        const heightStr = formData.unitSystem === 'imperial'
+          ? (formData.heightFeet ? `${formData.heightFeet}'${formData.heightInches || 0}"` : 'Not entered')
+          : (formData.heightCm ? `${formData.heightCm} cm` : 'Not entered');
+        const missingReq = [];
+        if (!formData.fullName.trim()) missingReq.push({ step: 0, label: 'Full Name' });
+        if (!formData.email.trim()) missingReq.push({ step: 0, label: 'Email Address' });
+
+        el.innerHTML = `
+          <div class="space-y-6">
+            <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">5. Review &amp; Submit to Coach</h2>
+                <p class="text-sm text-slate-500 mt-1">Verify your answers below, then send to <strong class="text-slate-800">${escapeHtml(settings.coachEmail)}</strong>.</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                ${computeCompletion()}% Complete
+              </span>
+            </div>
+
+            ${missingReq.length ? `
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-start gap-3">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold">Required fields missing before submitting:</div>
+                  <div class="mt-1 flex flex-wrap gap-2">
+                    ${missingReq.map(m => `<button type="button" data-jump="${m.step}" class="jump-btn underline font-medium text-amber-800 hover:text-amber-950">Add ${m.label}</button>`).join(' • ')}
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="bg-slate-900 text-white rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-500">Coach Planning Snapshot</span>
+                <span class="text-xs text-slate-400">Auto-calculated from intake</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-white/10 rounded-xl p-3">
+                  <div class="text-[11px] text-slate-300">Suggested Split</div>
+                  <div class="text-sm font-bold mt-0.5">${escapeHtml(getSuggestedSplit())}</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3">
+                  <div class="text-[11px] text-slate-300">Est. Maintenance</div>
+                  <div class="text-sm font-bold mt-0.5">${snap ? `${snap.tdee.toLocaleString()} kcal` : 'Enter age/ht/wt'}</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3">
+                  <div class="text-[11px] text-slate-300">Starting Target</div>
+                  <div class="text-sm font-bold mt-0.5 text-brand-400">${snap ? `${snap.targetCals.toLocaleString()} kcal` : '—'}</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3">
+                  <div class="text-[11px] text-slate-300">Protein Target</div>
+                  <div class="text-sm font-bold mt-0.5">${snap ? `~${snap.proteinG}g / day` : '—'}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-slate-900">Profile &amp; Goals</span>
+                  <button type="button" data-jump="0" class="jump-btn text-xs font-semibold text-brand-600 hover:underline">Edit</button>
+                </div>
+                <p><span class="text-slate-500">Name:</span> ${escapeHtml(formData.fullName || '—')}</p>
+                <p><span class="text-slate-500">Email:</span> ${escapeHtml(formData.email || '—')}</p>
+                <p><span class="text-slate-500">Stats:</span> ${escapeHtml(formData.age || '—')} yrs • ${heightStr} • ${escapeHtml(formData.currentWeight || '—')} → ${escapeHtml(formData.targetWeight || '—')} ${unitWeight}</p>
+                <p><span class="text-slate-500">Goal:</span> ${escapeHtml(formData.primaryGoal)} (${escapeHtml(formData.timeline)})</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-slate-900">Workouts &amp; Training</span>
+                  <button type="button" data-jump="1" class="jump-btn text-xs font-semibold text-brand-600 hover:underline">Edit</button>
+                </div>
+                <p><span class="text-slate-500">Level:</span> ${escapeHtml(formData.experienceLevel)}</p>
+                <p><span class="text-slate-500">Gym:</span> ${escapeHtml(formData.equipmentAccess)}</p>
+                <p><span class="text-slate-500">Schedule:</span> ${formData.daysPerWeek} days/wk • ${escapeHtml(formData.sessionDuration)} (${escapeHtml(formData.preferredTrainingTime)})</p>
+                <p><span class="text-slate-500">Injuries:</span> ${escapeHtml(formData.injuries.length ? formData.injuries.join(', ') : 'None')}</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-slate-900">Nutrition &amp; Dieting</span>
+                  <button type="button" data-jump="2" class="jump-btn text-xs font-semibold text-brand-600 hover:underline">Edit</button>
+                </div>
+                <p><span class="text-slate-500">Diet:</span> ${escapeHtml(formData.dietPreference)}</p>
+                <p><span class="text-slate-500">Meals / Tracking:</span> ${escapeHtml(formData.mealsPerDay)} • ${escapeHtml(formData.trackingExperience)}</p>
+                <p><span class="text-slate-500">Allergies:</span> ${escapeHtml(formData.allergies.length ? formData.allergies.join(', ') : 'None')}</p>
+                <p><span class="text-slate-500">Challenges:</span> ${escapeHtml(formData.nutritionChallenges.length ? formData.nutritionChallenges.join(', ') : 'None listed')}</p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-slate-900">Recovery &amp; Check-Ins</span>
+                  <button type="button" data-jump="3" class="jump-btn text-xs font-semibold text-brand-600 hover:underline">Edit</button>
+                </div>
+                <p><span class="text-slate-500">Sleep / Stress:</span> ${escapeHtml(formData.sleepHours)} (Qual ${formData.sleepQuality}/10) • Stress ${formData.stressLevel}/10</p>
+                <p><span class="text-slate-500">Check-In:</span> ${escapeHtml(formData.checkInDay)} via ${escapeHtml(formData.checkInFormat)}</p>
+                <p><span class="text-slate-500">Style:</span> ${escapeHtml(formData.coachingStyle)}</p>
+                <p><span class="text-slate-500">Tracking:</span> ${escapeHtml(formData.trackingComfort.length ? formData.trackingComfort.join(', ') : 'None selected')}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      bindStepListeners();
+    }
+
+    function bindStepListeners() {
+      const el = document.getElementById('stepContent');
+
+      el.querySelectorAll('[data-field]').forEach(input => {
+        const evt = input.tagName === 'SELECT' ? 'change' : 'input';
+        input.addEventListener(evt, (e) => {
+          const f = e.target.dataset.field;
+          formData[f] = e.target.type === 'range' ? Number(e.target.value) : e.target.value;
+          if (f === 'daysPerWeek') {
+            const r = document.getElementById('daysReadout');
+            if (r) r.textContent = `${formData[f]} days/wk`;
+          } else if (f === 'sleepQuality') {
+            const r = document.getElementById('sleepQualReadout');
+            if (r) r.textContent = `${formData[f]}/10`;
+          } else if (f === 'stressLevel') {
+            const r = document.getElementById('stressReadout');
+            if (r) r.textContent = `${formData[f]}/10`;
+          }
+          saveState();
+          document.getElementById('completionLabel').textContent = `${computeCompletion()}% completed`;
+        });
+      });
+
+      el.querySelectorAll('[data-radio-field]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.radioField;
+          formData[f] = btn.dataset.value;
+          saveState();
+          renderAll();
+        });
+      });
+
+      el.querySelectorAll('[data-check-field]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.checkField;
+          const val = btn.dataset.value;
+          let arr = Array.isArray(formData[f]) ? [...formData[f]] : [];
+          if (val === 'None') {
+            arr = arr.includes('None') ? [] : ['None'];
+          } else {
+            arr = arr.filter(x => x !== 'None');
+            if (arr.includes(val)) arr = arr.filter(x => x !== val);
+            else arr.push(val);
+          }
+          formData[f] = arr;
+          saveState();
+          renderAll();
+        });
+      });
+
+      el.querySelectorAll('.unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          formData.unitSystem = btn.dataset.unit;
+          saveState();
+          renderAll();
+        });
+      });
+
+      el.querySelectorAll('.jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentStep = Number(btn.dataset.jump);
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function updateNavButtons() {
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnSubmit = document.getElementById('btnSubmit');
+
+      btnPrev.disabled = currentStep === 0;
+      if (currentStep === STEPS.length - 1) {
+        btnNext.classList.add('hidden');
+        btnSubmit.classList.remove('hidden');
+      } else {
+        btnNext.classList.remove('hidden');
+        btnSubmit.classList.add('hidden');
+      }
+    }
+
+    function buildFormattedSummary() {
+      const snap = computeNutritionSnapshot();
+      const unitWeight = formData.unitSystem === 'imperial' ? 'lbs' : 'kg';
+      const heightStr = formData.unitSystem === 'imperial'
+        ? (formData.heightFeet ? `${formData.heightFeet}'${formData.heightInches || 0}"` : 'N/A')
+        : (formData.heightCm ? `${formData.heightCm} cm` : 'N/A');
+
+      return [
+        `NEW CLIENT INTAKE QUESTIONNAIRE — ${settings.brandName.toUpperCase()}`,
+        `Submitted: ${new Date().toLocaleString()}`,
+        `============================================================`,
+        ``,
+        `1. CLIENT PROFILE & GOALS`,
+        `- Name: ${formData.fullName || 'N/A'}`,
+        `- Email: ${formData.email || 'N/A'}`,
+        `- Phone: ${formData.phone || 'N/A'}`,
+        `- Age / Sex: ${formData.age || 'N/A'} / ${formData.sex}`,
+        `- Height: ${heightStr}`,
+        `- Weight: ${formData.currentWeight || 'N/A'} ${unitWeight} -> Target: ${formData.targetWeight || 'N/A'} ${unitWeight}`,
+        `- Primary Goal: ${formData.primaryGoal}`,
+        `- Timeline: ${formData.timeline}`,
+        `- Motivation / Past Obstacles: ${formData.motivationWhy || 'N/A'}`,
+        ``,
+        `2. TRAINING & WORKOUT HISTORY`,
+        `- Experience: ${formData.experienceLevel}`,
+        `- Equipment Access: ${formData.equipmentAccess}`,
+        `- Availability: ${formData.daysPerWeek} days/week, ${formData.sessionDuration} (${formData.preferredTrainingTime})`,
+        `- Suggested Split: ${getSuggestedSplit()}`,
+        `- Daily Steps: ${formData.dailySteps}`,
+        `- Priority Areas: ${formData.priorityMuscles || 'N/A'}`,
+        `- Injuries / Pain: ${formData.injuries.length ? formData.injuries.join(', ') : 'None'} ${formData.injuryNotes ? `(${formData.injuryNotes})` : ''}`,
+        `- Favorite / Disliked Exercises: ${formData.favoriteExercises || 'N/A'}`,
+        ``,
+        `3. NUTRITION & DIETING HABITS`,
+        `- Dietary Framework: ${formData.dietPreference}`,
+        `- Allergies / Intolerances: ${formData.allergies.length ? formData.allergies.join(', ') : 'None'} ${formData.allergyNotes ? `(${formData.allergyNotes})` : ''}`,
+        `- Meal Structure: ${formData.mealsPerDay}`,
+        `- Tracking Experience: ${formData.trackingExperience}`,
+        `- Dining Out / Alcohol: ${formData.eatingOutFreq} | ${formData.alcoholIntake}`,
+        `- Water / Supplements: ${formData.waterIntake} | ${formData.supplements || 'None'}`,
+        `- Biggest Challenges: ${formData.nutritionChallenges.length ? formData.nutritionChallenges.join(', ') : 'None'}`,
+        `- Staple Foods Loved: ${formData.stapleFoods || 'N/A'}`,
+        `- Foods Disliked: ${formData.dislikedFoods || 'N/A'}`,
+        ``,
+        `4. LIFESTYLE, RECOVERY & CHECK-IN PROTOCOL`,
+        `- Sleep: ${formData.sleepHours} (Quality: ${formData.sleepQuality}/10)`,
+        `- Stress / Job: ${formData.stressLevel}/10 | ${formData.jobActivity}`,
+        `- Check-In Preference: ${formData.checkInDay} (${formData.checkInFormat})`,
+        `- Coaching Style: ${formData.coachingStyle}`,
+        `- Comfortable Tracking: ${formData.trackingComfort.length ? formData.trackingComfort.join(', ') : 'None'}`,
+        `- Upcoming Travel/Events: ${formData.upcomingEvents || 'None'}`,
+        `- Extra Notes: ${formData.extraNotes || 'None'}`,
+        ``,
+        `COACH AUTO-ESTIMATES (Mifflin-St Jeor)`,
+        `- Est. BMR / TDEE: ${snap ? `${snap.bmr} kcal / ${snap.tdee} kcal` : 'Insufficient stats'}`,
+        `- Suggested Starting Calories / Protein: ${snap ? `${snap.targetCals} kcal / ~${snap.proteinG}g protein` : 'N/A'}`
+      ].join('\n');
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      if (!formData.fullName.trim() || !formData.email.trim()) {
+        showToast('Please enter your Name and Email in Step 1 first.');
+        currentStep = 0;
+        renderAll();
+        return;
+      }
+
+      const summaryText = buildFormattedSummary();
+      const subject = `New Coaching Intake: ${formData.fullName} (${formData.primaryGoal})`;
+      const mailtoHref = `mailto:${encodeURIComponent(settings.coachEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText)}`;
+
+      const mailBtn = document.getElementById('btnMailtoFallback');
+      mailBtn.href = mailtoHref;
+      document.getElementById('confirmCoachEmail').textContent = settings.coachEmail;
+
+      const statusMsg = document.getElementById('submissionStatusMsg');
+      const endpoint = (settings.formEndpoint || '').trim();
+
+      if (endpoint && endpoint.startsWith('https://')) {
+        const submitBtn = document.getElementById('btnSubmit');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Sending...</span>';
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: subject,
+              coachEmail: settings.coachEmail,
+              clientName: formData.fullName,
+              clientEmail: formData.email,
+              summary: summaryText,
+              ...formData
+            })
+          });
+          if (res.ok) {
+            statusMsg.innerHTML = `Sent directly to <strong class="text-slate-900">${escapeHtml(settings.coachEmail)}</strong>! You can also save a copy below.`;
+            showToast('Questionnaire sent!');
+          } else {
+            throw new Error('Endpoint returned ' + res.status);
+          }
+        } catch (err) {
+          statusMsg.innerHTML = `Direct endpoint failed, so click <strong>Open Email App</strong> below to send directly to <strong class="text-slate-900">${escapeHtml(settings.coachEmail)}</strong>.`;
+          window.location.href = mailtoHref;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>Submit &amp; Email Coach</span>';
+        }
+      } else {
+        statusMsg.innerHTML = `Click <strong>Open Email App</strong> below (or copy/download) to send your completed plan intake to <strong class="text-slate-900">${escapeHtml(settings.coachEmail)}</strong>.`;
+        const a = document.createElement('a');
+        a.href = mailtoHref;
+        a.click();
+      }
+
+      document.getElementById('intakeForm').classList.add('hidden');
+      document.getElementById('submissionSuccess').classList.remove('hidden');
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      document.getElementById('headerBrandName').textContent = settings.brandName;
+      renderStepper();
+      renderStepContent();
+      updateNavButtons();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (currentStep > 0) {
+        currentStep--;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      if (currentStep < STEPS.length - 1) {
+        currentStep++;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('intakeForm').addEventListener('submit', handleSubmit);
+
+    document.getElementById('btnEditAnswers').addEventListener('click', () => {
+      document.getElementById('submissionSuccess').classList.add('hidden');
+      document.getElementById('intakeForm').classList.remove('hidden');
+      renderAll();
+    });
+
+    document.getElementById('btnStartNew').addEventListener('click', () => {
+      formData = { ...defaultFormData };
+      saveState();
+      currentStep = 0;
+      document.getElementById('submissionSuccess').classList.add('hidden');
+      document.getElementById('intakeForm').classList.remove('hidden');
+      renderAll();
+      showToast('Started a fresh intake form');
+    });
+
+    document.getElementById('btnCopySummary').addEventListener('click', async () => {
+      const txt = buildFormattedSummary();
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Summary copied to clipboard!');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Summary copied to clipboard!');
+      }
+    });
+
+    document.getElementById('btnDownloadTxt').addEventListener('click', () => {
+      const txt = buildFormattedSummary();
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (formData.fullName || 'client').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      a.href = url;
+      a.download = `${safeName}_fitness_intake.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded intake summary');
+    });
+
+    document.getElementById('btnOpenSettings').addEventListener('click', () => {
+      document.getElementById('settingBrandName').value = settings.brandName;
+      document.getElementById('settingCoachEmail').value = settings.coachEmail;
+      document.getElementById('settingEndpoint').value = settings.formEndpoint || '';
+      document.getElementById('settingsModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseSettings').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.add('hidden');
+    });
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      const b = document.getElementById('settingBrandName').value.trim();
+      const em = document.getElementById('settingCoachEmail').value.trim();
+      const ep = document.getElementById('settingEndpoint').value.trim();
+      if (b) settings.brandName = b;
+      if (em) settings.coachEmail = em;
+      settings.formEndpoint = ep;
+      saveSettingsState();
+      document.getElementById('settingsModal').classList.add('hidden');
+      renderAll();
+      showToast('Coach settings saved');
+    });
+
+    document.getElementById('btnResetPrompt').addEventListener('click', () => {
+      document.getElementById('clearModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCancelClear').addEventListener('click', () => {
+      document.getElementById('clearModal').classList.add('hidden');
+    });
+    document.getElementById('btnConfirmClear').addEventListener('click', () => {
+      formData = { ...defaultFormData };
+      saveState();
+      currentStep = 0;
+      document.getElementById('clearModal').classList.add('hidden');
+      renderAll();
+      showToast('Questionnaire cleared');
+    });
+
+    document.getElementById('btnSampleFill').addEventListener('click', () => {
+      formData = {
+        ...defaultFormData,
+        fullName: 'Alex Rivera',
+        email: 'alex.rivera@example.com',
+        phone: '(916) 555-0192',
+        age: '31',
+        sex: 'male',
+        unitSystem: 'imperial',
+        heightFeet: '5',
+        heightInches: '11',
+        currentWeight: '198',
+        targetWeight: '180',
+        primaryGoal: 'Fat Loss & Body Recomposition',
+        timeline: '12 Weeks',
+        motivationWhy: 'Want to lean out for summer, improve energy at work, and stay consistent instead of burning out after 3 weeks.',
+        experienceLevel: 'Intermediate (1–3 years)',
+        equipmentAccess: 'Full Commercial Gym',
+        daysPerWeek: 4,
+        sessionDuration: '60 minutes',
+        preferredTrainingTime: 'Morning',
+        dailySteps: '6,000–8,000 steps',
+        injuries: ['Lower Back'],
+        injuryNotes: 'Mild tightness on heavy conventional deadlifts',
+        priorityMuscles: 'Upper back, shoulders, core',
+        favoriteExercises: 'Love dumbbell incline press, lat pulldowns, RDLs; dislike burpees',
+        dietPreference: 'High-Protein Balanced',
+        allergies: ['None'],
+        mealsPerDay: '3 meals + 1 snack',
+        eatingOutFreq: '1–2 times/week',
+        alcoholIntake: '2–4 drinks/week',
+        waterIntake: '64–96 oz (2–3 L)',
+        trackingExperience: 'Used MyFitnessPal / MacroFactor before',
+        nutritionChallenges: ['Weekend consistency', 'Hitting protein target'],
+        stapleFoods: 'Chicken breast, eggs, Greek yogurt, jasmine rice, avocado, berries',
+        dislikedFoods: 'Cottage cheese, olives',
+        supplements: 'Whey isolate, creatine monohydrate 5g',
+        sleepHours: '6–7 hours',
+        sleepQuality: 7,
+        stressLevel: 6,
+        jobActivity: 'Desk / Sedentary',
+        checkInDay: 'Sunday',
+        checkInFormat: 'Weekly Form + Video/Loom Feedback',
+        coachingStyle: 'Balanced (Supportive + Direct)',
+        trackingComfort: ['Scale Weight', 'Strength PRs', 'Progress Photos'],
+        upcomingEvents: 'Weekend trip in week 5'
+      };
+      saveState();
+      renderAll();
+      showToast('Sample client loaded');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
